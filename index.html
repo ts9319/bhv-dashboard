@@ -659,12 +659,13 @@ function dumbbell(el,rows,ref,label,click){
 }
 function drawTlNv(){
   const el=$("cTlNv");if(!el)return;const u=S.unit,m=S.month,Y=S.year;
-  const rows=S.d.nv.filter(n=>(NV_LEVEL[n]??1)<=2).map(n=>({n,l:(NV_LEVEL[n]===2?"· ":"")+(n==="Chung"?"Tổng cộng":n),a:tl(Y-1,m,u,n),b:tl(Y,m,u,n),bold:(NV_LEVEL[n]??1)<2,sel:n===S.nv})).filter(r=>r.a!=null||r.b!=null).filter(r=>v(0,Y,m,u,1,r.n)>0||v(0,Y-1,m,u,1,r.n)>0);
+  const rows=S.d.nv.map(n=>({n,l:"· ".repeat(Math.max(0,(NV_LEVEL[n]??1)-1))+(n==="Chung"?"Tổng cộng":n),a:tl(Y-1,m,u,n),b:tl(Y,m,u,n),bold:(NV_LEVEL[n]??1)<2,sel:n===S.nv})).filter(r=>r.a!=null||r.b!=null).filter(r=>v(0,Y,m,u,1,r.n)>0||v(0,Y-1,m,u,1,r.n)>0);
   dumbbell(el,rows,null,"TLBT theo nghiệp vụ",i=>{S.nv=rows[i].n;renderAll()});
 }
 function drawTlU(){
   const el=$("cTlU");if(!el)return;const n=S.nv,m=S.month,Y=S.year;
   const rows=unitList(n).map(u=>({u,l:short(u),a:tl(Y-1,m,u,n),b:tl(Y,m,u,n),sel:u===S.unit})).filter(r=>r.b!=null&&v(0,Y,m,r.u,1,n)>0).sort((a,b)=>b.b-a.b);
+  const co=S.company;rows.unshift({u:co,l:"Toàn công ty",a:tl(Y-1,m,co,n),b:tl(Y,m,co,n),bold:true,sel:co===S.unit});
   dumbbell(el,rows,tl(Y,m,S.company,n),"TLBT theo đơn vị",i=>selUnit(rows[i].u));
 }
 
